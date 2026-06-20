@@ -7,12 +7,9 @@ public class LeituraCreateRequestValidator : AbstractValidator<LeituraCreateRequ
 {
     public LeituraCreateRequestValidator()
     {
-        RuleFor(x => x.EquipamentoId).GreaterThan(0);
-        RuleFor(x => x.ConsumoKwh).GreaterThanOrEqualTo(0)
-            .WithMessage("O consumo não pode ser negativo.");
-        RuleFor(x => x.DataHora)
-            .LessThanOrEqualTo(DateTime.UtcNow.AddMinutes(5))
-            .When(x => x.DataHora.HasValue)
-            .WithMessage("A data da leitura não pode estar no futuro.");
+            RuleFor(x => x.EquipamentoId)
+                .GreaterThan(0).WithMessage("O ID do equipamento deve ser maior que zero.");
+            RuleFor(x => x.ConsumoKwh)
+                .GreaterThanOrEqualTo(0).WithMessage("O consumo não pode ser negativo.");
     }
 }
